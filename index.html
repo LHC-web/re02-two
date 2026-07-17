@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>长江大学宿舍大全</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family: "Microsoft Yahei",sans-serif;}
+        body{background:#f5f7fa;padding:15px;max-width:700px;margin:0 auto;}
+        .title{
+            text-align:center;font-size:24px;
+            color:#2c5282;margin-bottom:20px;
+            font-weight:bold;
+        }
+        .tree-item{
+            background:#fff;margin-bottom:8px;border-radius:8px;
+            overflow:hidden;border:1px solid #e2e8f0;
+        }
+        .parent{
+            padding:14px 16px;
+            font-size:18px;cursor:pointer;
+            display:flex;justify-content:space-between;
+            align-items:center;color:#2d3748;
+        }
+        .child-list{display:none;background:#fbfcfe;}
+        .child-item{
+            padding:12px 24px;cursor:pointer;
+            border-bottom:1px solid #edf2f7;color:#4a5568;
+        }
+        .child-item:hover{background:#e8f0fe;}
+        .pic-wrap{
+            padding:12px 24px;
+            background:#fff;
+            display:none;
+        }
+        .pic-wrap img{
+            width:100%;border-radius:6px;margin-bottom:10px;
+            cursor:zoom-in;
+        }
+        .desc{
+            padding:10px;background:#edf2f7;border-radius:6px;
+            line-height:1.6;color:#333;
+        }
+
+        /* 大图弹窗 */
+        #imgModal {
+            display:none;
+            position:fixed;
+            top:0;
+            left:0;
+            width:100vw;
+            height:100vh;
+            background:rgba(0,0,0,0.92);
+            z-index:9999;
+        }
+        #modalImg {
+            position:absolute;
+            top:50%;
+            left:50%;
+            max-width:90vw;
+            max-height:90vh;
+            touch-action:none;
+            user-select:none;
+        }
+        .tip-text{
+            position:fixed;
+            left:50%;
+            bottom:40px;
+            transform:translateX(-50%);
+            color:#cccccc;
+            font-size:14px;
+            pointer-events:none;
+            z-index:10000;
+        }
+    </style>
+</head>
+<body>
+    <div id="imgModal">
+        <img id="modalImg">
+        <div class="tip-text">点击空白区域关闭</div>
+    </div>
+
+    <h1 class="title">长江大学宿舍大全</h1>
+
+    <div class="tree-item">
+        <div class="parent" onclick="toggle(this)">
+            <span>🏫 东校区</span>
+            <span>▼</span>
+        </div>
+        <div class="child-list">
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building1_2')">1-2栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building3_4')">3-4栋（思源堂）</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building5_7')">5-7栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building8_9')">8-9栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building10')">10栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building18_19')">18-19栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building22')">22栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building23_24')">23-24栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building25ACDE')">25栋ACDE区</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building25B')">25栋B区</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'hanke')">汉科学苑</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'rencai')">人才公寓</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'xinfeng')">新风学苑</div>
+                <div class="pic-wrap"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tree-item">
+        <div class="parent" onclick="toggle(this)">
+            <span>🏫 西校区</span>
+            <span>▼</span>
+        </div>
+        <div class="child-list">
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'west1_2')">1-2栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'west3')">3栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'west4_8')">4-8栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'hebin')">河滨公寓</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'lirentang')">里仁堂</div>
+                <div class="pic-wrap"></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+function toggle(el){
+    const child = el.nextElementSibling;
+    const arrow = el.querySelector("span:last-child");
+    if(child.style.display === "block"){
+        child.style.display = "none";
+        arrow.textContent = "▼";
+    }else{
+        child.style.display = "block";
+        arrow.textContent = "▲";
+    }
+}
+
+const dormData = {
+    building1_2: {
+        pic: [
+            "images/east/building1-2/1.jpg",
+            "images/east/building1-2/2.jpg"
+        ],
+        text: "1-2栋：东区老宿舍，多为六人间上下铺，公共卫生间。"
+    },
+    building3_4: {
+        pic: [
+            "images/east/building3-4/3.jpg",
+            "images/east/building3-4/4.jpg",
+            "images/east/building3-4/5.jpg",
+            "images/east/building3-4/6.jpg",
+            "images/east/building3-4/7.jpg"
+        ],
+        text: "3-4栋（思源堂）：上床下桌布局，部分独立卫浴。"
+    },
+    building5_7: {
+        pic: ["images/east/building5-7/8.jpg"],
+        text: "5-7栋：老式宿舍，空间适中，公共洗漱区域。"
+    },
+    building8_9: {
+        pic: [
+            "images/east/building8-9/9.jpg",
+            "images/east/building8-9/10.jpg"
+        ],
+        text: "8-9栋：六人间上下铺，距离东区食堂很近。"
+    },
+    building10: {
+        pic: [
+            "images/east/building10/11.jpg",
+            "images/east/building10/12.jpg",
+            "images/east/building10/13.jpg"
+        ],
+        text: "10栋：东区条件较好的老楼栋，上床下桌。"
+    },
+    building18_19: {
+        pic: [
+            "images/east/building18-19/14.jpg",
+            "images/east/building18-19/15.jpg",
+            "images/east/building18-19/16.jpg"
+        ],
+        text: "18-19栋（南苑）：六人间上床下桌，独立卫浴。"
+    },
+    building22: {
+        pic: [
+            "images/east/building22/17.jpg",
+            "images/east/building22/18.jpg",
+            "images/east/building22/19.jpg",
+            "images/east/building22/20.jpg",
+            "images/east/building22/21.jpg"
+        ],
+        text: "22栋：常规六人间宿舍，配备空调。"
+    },
+    building23_24: {
+        pic: [
+            "images/east/building23-24/22.jpg",
+            "images/east/building23-24/23.jpg"
+        ],
+        text: "23-24栋：南苑片区宿舍，上床下桌。"
+    },
+    building25ACDE: {
+        pic: [
+            "images/east/building25ACDE/24.jpg",
+            "images/east/building25ACDE/25.jpg",
+            "images/east/building25ACDE/26.jpg"
+        ],
+        text: "25栋ACDE区：全新高层电梯公寓，四人间、干湿分离独卫。"
+    },
+    building25B: {
+        pic: [
+            "images/east/building25B/27.jpg",
+            "images/east/building25B/28.jpg",
+            "images/east/building25B/29.jpg"
+        ],
+        text: "25栋B区：新宿舍楼，电梯房，标准四人间。"
+    },
+    hanke: {
+        pic: [
+            "images/east/hanke/30.jpg",
+            "images/east/hanke/31.jpg",
+            "images/east/hanke/32.jpg"
+        ],
+        text: "汉科学苑：四人间上床下桌，独立卫浴。"
+    },
+    rencai: {
+        pic: [
+            "images/east/rencai/33.jpg",
+            "images/east/rencai/34.jpg"
+        ],
+        text: "人才公寓：东区顶配宿舍，电梯四人间，阳台+独卫。"
+    },
+    xinfeng: {
+        pic: [
+            "images/east/xinfeng/35.jpg",
+            "images/east/xinfeng/36.jpg",
+            "images/east/xinfeng/37.jpg",
+            "images/east/xinfeng/38.jpg"
+        ],
+        text: "新风学苑：多种房型，4/6人间，大部分上床下桌。"
+    },
+    west1_2: {
+        pic: [
+            "images/west/building1-2/1.jpg",
+            "images/west/building1-2/2.jpg",
+            "images/west/building1-2/3.jpg",
+            "images/west/building1-2/4.jpg",
+            "images/west/building1-2/5.jpg"
+        ],
+        text: "西校区1-2栋：常规宿舍，基础配置，空调全覆盖。"
+    },
+    west3: {
+        pic: [
+            "images/west/building3/6.jpg",
+            "images/west/building3/7.jpg",
+            "images/west/building3/8.jpg",
+            "images/west/building3/9.jpg",
+            "images/west/building3/10.jpg",
+            "images/west/building3/11.jpg",
+            "images/west/building3/12.jpg"
+        ],
+        text: "西校区3栋：标准学生宿舍，上床下桌。"
+    },
+    west4_8: {
+        pic: [
+            "images/west/building4-8/13.jpg",
+            "images/west/building4-8/14.jpg",
+            "images/west/building4-8/15.jpg"
+        ],
+        text: "西校区4-8栋：西区老牌宿舍群，出行方便。"
+    },
+    hebin: {
+        pic: [
+            "images/west/hebin/16.jpg",
+            "images/west/hebin/17.jpg"
+        ],
+        text: "河滨公寓：四人间上床下桌，西校区优质宿舍。"
+    },
+    lirentang: {
+        pic: [
+            "images/west/lirentang/18.jpg",
+            "images/west/lirentang/19.jpg"
+        ],
+        text: "里仁堂：西校区顶配宿舍，四人间上床下桌，独立卫浴阳台。"
+    }
+};
+
+let lastOpenBox = null;
+function showLocal(dom,key){
+    const wrap = dom.nextElementSibling;
+    if(lastOpenBox === wrap){
+        wrap.style.display = "none";
+        lastOpenBox = null;
+        return;
+    }
+    if(lastOpenBox) lastOpenBox.style.display = "none";
+    const info = dormData[key];
+    let imgHtml = "";
+    info.pic.forEach(imgSrc => {
+        imgHtml += `<img src="${imgSrc}" alt="宿舍实拍" onclick="openBigImg('${imgSrc}')">`;
+    })
+    wrap.innerHTML = `${imgHtml}<div class="desc">${info.text}</div>`;
+    wrap.style.display = "block";
+    lastOpenBox = wrap;
+}
+
+// ===================== 大图缩放拖拽核心逻辑 =====================
+const imgModal = document.getElementById("imgModal");
+const modalImg = document.getElementById("modalImg");
+
+let scale = 1;
+let posX = 0;
+let posY = 0;
+let isDrag = false;
+let longPressTimer = null;
+const LONG_PRESS_TIME = 300; //长按300ms判定
+let startX, startY;
+let originScale = 1;
+let touchDist = 0;
+
+function resetTransform(){
+    scale = 1;
+    posX = 0;
+    posY = 0;
+    updateTransform();
+}
+function updateTransform(){
+    modalImg.style.transform = `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px)) scale(${scale})`;
+}
+
+function openBigImg(src){
+    modalImg.src = src;
+    resetTransform();
+    imgModal.style.display = "block";
+}
+
+// 点击遮罩关闭
+imgModal.addEventListener("click", e=>{
+    if(e.target === imgModal){
+        imgModal.style.display = "none";
+    }
+})
+
+// PC双击缩放
+modalImg.addEventListener("dblclick", e=>{
+    e.stopPropagation();
+    scale = scale === 1 ? 2.5 : 1;
+    if(scale === 1){
+        posX = 0; posY = 0;
+    }
+    updateTransform();
+})
+
+// PC滚轮缩放
+modalImg.addEventListener("wheel", e=>{
+    e.preventDefault();
+    const delta = e.deltaY > 0 ? -0.12 : 0.12;
+    scale = Math.max(1, Math.min(5, scale + delta));
+    updateTransform();
+})
+
+// PC鼠标按下：启动长按计时器
+modalImg.addEventListener("mousedown", e=>{
+    if(scale === 1) return;
+    startX = e.clientX - posX;
+    startY = e.clientY - posY;
+    // 设置长按定时器
+    longPressTimer = setTimeout(()=>{
+        isDrag = true;
+        modalImg.style.cursor = "grabbing";
+    }, LONG_PRESS_TIME);
+})
+
+// 鼠标移动：只有isDrag生效才允许拖动
+document.addEventListener("mousemove", e=>{
+    if(!isDrag) return;
+    posX = e.clientX - startX;
+    posY = e.clientY - startY;
+    updateTransform();
+})
+
+// 鼠标抬起，清除定时器，结束拖拽
+document.addEventListener("mouseup", ()=>{
+    clearTimeout(longPressTimer);
+    isDrag = false;
+    modalImg.style.cursor = "";
+});
+
+// 移动端触摸
+modalImg.addEventListener("touchstart", e=>{
+    if(e.touches.length === 1){
+        startX = e.touches[0].clientX - posX;
+        startY = e.touches[0].clientY - posY;
+    }else if(e.touches.length === 2){
+        touchDist = getTouchDistance(e.touches);
+        originScale = scale;
+    }
+})
+modalImg.addEventListener("touchmove", e=>{
+    e.preventDefault();
+    if(e.touches.length === 1){
+        if(scale > 1){
+            posX = e.touches[0].clientX - startX;
+            posY = e.touches[0].clientY - startY;
+            updateTransform();
+        }
+    }else if(e.touches.length === 2){
+        const dist = getTouchDistance(e.touches);
+        scale = originScale * (dist / touchDist);
+        scale = Math.max(1, Math.min(5, scale));
+        updateTransform();
+    }
+})
+
+function getTouchDistance(touches){
+    const dx = touches[0].clientX - touches[1].clientX;
+    const dy = touches[0].clientY - touches[1].clientY;
+    return Math.sqrt(dx*dx + dy*dy);
+}
+</script>
+</body>
+</html>
